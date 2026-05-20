@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MCQ Test System</title>
+  <link rel="stylesheet" href="style.css">
+<style>
+  /* ===================== CSS VARIABLES ===================== */
+  :root {
+  --bg: #f5f3ee;
+  --card: #ffffff;
+  --card2: #f9fafb;
+  --border: #e5e7eb;
+
+  --accent: #1a7fa8;
+  --accent2: #2563eb;
+
+  --correct: #22c55e;
+  --wrong: #ef4444;
+  --warn: #f59e0b;
+
+  --text: #111827;
+  --muted: #6b7280;
+}
+body.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --card2: #273549;
+  --border: #334155;
+
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+
+  --correct: #34d399;
+  --wrong: #f87171;
+  --warn: #fbbf24;
+
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+}
+
+  /* ===================== RESET ===================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ===================== LAYOUT ===================== */
+  #app { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+
+  /* ===================== HEADER ===================== */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .header-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header-meta { font-size: .85rem; color: var(--muted); font-family: var(--mono); }
+
+  /* ===================== TIMER ===================== */
+  #timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+    transition: color .3s, border-color .3s;
+  }
+  #timer-box.warn { color: var(--warn); border-color: var(--warn); animation: pulse .8s infinite; }
+  #timer-box.danger { color: var(--wrong); border-color: var(--wrong); }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.6} }
+
+  /* ===================== PROGRESS ===================== */
+  .progress-bar-wrap {
+    background: var(--card);
+    border-radius: 99px;
+    height: 6px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width .4s ease;
+  }
+
+  /* ===================== PAGE LABEL ===================== */
+  .page-label {
+    font-size: .8rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .page-label span { color: var(--accent); font-weight: 600; }
+
+  /* ===================== QUESTION CARD ===================== */
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 18px;
+    transition: border-color .2s;
+  }
+  .question-card:hover { border-color: var(--accent2); }
+  .question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .q-num {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--bg);
+    font-weight: 800;
+    font-size: .78rem;
+    border-radius: 6px;
+    padding: 3px 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-family: var(--mono);
+  }
+  .q-text { font-size: .98rem; font-weight: 600; line-height: 1.5; }
+  .q-tag {
+    font-size: .72rem;
+    font-family: var(--mono);
+    color: var(--accent2);
+    background: rgba(129,140,248,.12);
+    border: 1px solid rgba(129,140,248,.25);
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-left: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ===================== OPTIONS ===================== */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card2);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 16px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: .9rem;
+    transition: border-color .18s, background .18s, transform .1s;
+    width: 100%;
+  }
+  .option-btn:hover { border-color: var(--accent); background: rgba(56,189,248,.07); }
+  .option-btn:active { transform: scale(.99); }
+  .option-btn.selected {
+    border-color: var(--accent);
+    background: rgba(56,189,248,.15);
+    color: black;
+  }
+  body.dark .option-btn.selected {
+    border-color: var(--accent);
+    background: rgba(56,189,248,.15);
+    color: white;
+  }
+  .opt-indicator {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: .7rem;
+    font-family: var(--mono);
+    font-weight: 700;
+    transition: background .18s, border-color .18s, color .18s;
+    color: var(--muted);
+  }
+  .option-btn.selected .opt-indicator {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+  .option-btn.multi-type .opt-indicator { border-radius: 4px; }
+
+  /* ===================== NAVIGATION BUTTONS ===================== */
+  .nav-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-left, .nav-right { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: .88rem;
+    transition: opacity .18s, transform .1s, box-shadow .2s;
+    letter-spacing: .3px;
+  }
+  .btn:hover { opacity: .88; transform: translateY(-1px); }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+  .btn-ghost {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #0ea5e9);
+    color: var(--bg);
+    box-shadow: 0 4px 15px rgba(56,189,248,.3);
+  }
+  .btn-purple {
+    background: linear-gradient(135deg, var(--accent2), #6366f1);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(129,140,248,.3);
+  }
+  .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(239,68,68,.3);
+  }
+
+  
+  /* ===================== RESULT PAGE ===================== */
+  #result-page { display: none; }
+  .result-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .result-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .score-ring {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+    margin: 20px auto;
+    box-shadow: 0 0 30px rgba(56,189,248,.25);
+  }
+  .score-num { font-size: 2.4rem; font-weight: 800; color: var(--accent); line-height: 1; }
+  .score-denom { font-size: .85rem; color: var(--muted); font-family: var(--mono); }
+  .score-pct {
+    font-size: .9rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    margin-top: 6px;
+  }
+  .stat-row {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 22px;
+    text-align: center;
+  }
+  .stat-val { font-size: 1.5rem; font-weight: 800; }
+  .stat-lbl { font-size: .75rem; color: var(--muted); font-family: var(--mono); }
+  .stat-correct .stat-val { color: var(--correct); }
+  .stat-wrong .stat-val { color: var(--wrong); }
+  .stat-skip .stat-val { color: var(--warn); }
+
+  /* ===================== RESULT QUESTION CARD ===================== */
+  .result-q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .result-q-card.rq-correct { border-color: var(--correct); }
+  .result-q-card.rq-wrong   { border-color: var(--wrong); }
+  .result-q-card.rq-skip    { border-color: var(--warn); }
+  .result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: .75rem;
+    font-family: var(--mono);
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .badge-correct { background: rgba(52,211,153,.15); color: var(--correct); }
+  .badge-wrong   { background: rgba(248,113,113,.15); color: var(--wrong); }
+  .badge-skip    { background: rgba(251,191,36,.15);  color: var(--warn); }
+  .result-q-text { font-size: .95rem; font-weight: 600; margin-bottom: 14px; }
+  .result-opt {
+    font-size: .88rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    border: 1px solid transparent;
+  }
+  .result-opt.ro-user    { border-color: var(--accent); background: rgba(56,189,248,.1); }
+  .result-opt.ro-correct { border-color: var(--correct); background: rgba(52,211,153,.1); }
+  .result-opt.ro-both    { border-color: var(--correct); background: rgba(52,211,153,.2); }
+  .result-opt.ro-wrong   { border-color: var(--wrong); background: rgba(248,113,113,.1); }
+
+  .answer-label {
+    font-size: .75rem;
+    font-family: var(--mono);
+    color: var(--muted);
+    margin-bottom: 6px;
+    margin-top: 10px;
+  }
+
+  /* ===================== DIVIDER ===================== */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  /* ===================== BACK BTN ===================== */
+  .back-btn-row { text-align: center; margin-top: 36px; }
+
+  /* ===================== SCROLLBAR ===================== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 560px) {
+    .header { flex-direction: column; align-items: flex-start; }
+    .nav-row { flex-direction: column-reverse; }
+    .nav-left, .nav-right { width: 100%; }
+    .btn { flex: 1; text-align: center; }
+    .score-ring { width: 100px; height: 100px; }
+    .score-num { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+       <!--  header  -->
+    <div id="header"></div>
+<br><br><br><br>
+
+
+
+<div id="app">
+
+  <div id="quiz-page">
+    <div class="header">
+      <div>
+        <div class="header-title">HTML Quiz</div>
+        <div class="header-meta" id="header-meta"> · 50 Questions · 50 Minutes</div>
+      </div>
+      <div id="timer-box">⏱ <span id="timer-display">50:00</span></div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill" style="width:20%"></div>
+    </div>
+
+    <!-- PAGE LABEL -->
+    <div class="page-label">Page <span id="page-label">1</span> of 5 &nbsp;·&nbsp; Questions <span id="q-range">1–10</span></div>
+
+    <!-- QUESTIONS CONTAINER -->
+    <div id="questions-container"></div>
+
+
+    <!-- NAVIGATION -->
+    <div class="nav-row">
+      <div class="nav-left">
+        <button class="btn btn-ghost" id="btn-prev" onclick="goPage(-1)">← Previous</button>
+      </div>
+      <div class="nav-right">
+        <button class="btn btn-purple" id="btn-submit-page" onclick="submitPage()">Submit Page</button>
+        <button class="btn btn-primary" id="btn-next" onclick="goPage(1)">Save & Next →</button>
+        <button class="btn btn-danger" id="btn-final" style="display:none" onclick="finalSubmit()">Final Submit (All)</button>
+      </div>
+    </div>
+  </div>
+
+  <!--        RESULT PAGE -->
+  <div id="result-page">
+    <div class="result-header">
+      <div class="result-title" id="result-title">Page Result</div>
+      <div class="score-ring">
+        <div class="score-num" id="result-score-num">0</div>
+        <div class="score-denom" id="result-score-denom">/ 10</div>
+      </div>
+      <div class="score-pct" id="result-pct">0%</div>
+    </div>
+
+    <div class="stat-row" id="stat-row"></div>
+    <div class="divider"></div>
+    <div id="result-questions-container"></div>
+
+    <div class="back-btn-row">
+      <button class="btn btn-primary" onclick="backToQuiz()" id="back-btn">← Back to Quiz</button>
+    </div>
+  </div>
+
+</div><!-- /#app -->
+
+    <br /><br />
+    <div id="footer"></div>
+
+<script>
+
+const QUESTIONS = [
+  // --- Page 1 (Q1–Q10) ---
+  {
+    id: 1, type: "single",
+    text: "Which data structure operates on a LIFO (Last In, First Out) principle?",
+    options: ["Queue", "Stack", "Heap", "Linked List"],
+    correct: [1]
+  },
+  {
+    id: 2, type: "multi",
+    text: "Which of the following are valid HTTP methods? (Select all that apply)",
+    options: ["GET", "PUSH", "POST", "DELETE"],
+    correct: [0, 2, 3]
+  },
+  {
+    id: 3, type: "single",
+    text: "What is the time complexity of binary search on a sorted array?",
+    options: ["O(n)", "O(n²)", "O(log n)", "O(1)"],
+    correct: [2]
+  },
+  {
+    id: 4, type: "single",
+    text: "Which keyword is used to declare a constant in JavaScript?",
+    options: ["var", "let", "const", "static"],
+    correct: [2]
+  },
+  {
+    id: 5, type: "multi",
+    text: "Which of the following are JavaScript primitive types? (Select all that apply)",
+    options: ["String", "Object", "Number", "Array"],
+    correct: [0, 2]
+  },
+  {
+    id: 6, type: "single",
+    text: "What does CSS stand for?",
+    options: ["Computer Style Sheets", "Cascading Style Sheets", "Creative Style Syntax", "Colorful Style System"],
+    correct: [1]
+  },
+  {
+    id: 7, type: "single",
+    text: "Which sorting algorithm has the best average-case time complexity?",
+    options: ["Bubble Sort", "Insertion Sort", "Merge Sort", "Selection Sort"],
+    correct: [2]
+  },
+  {
+    id: 8, type: "multi",
+    text: "Which of the following are NoSQL database types? (Select all that apply)",
+    options: ["Document", "Relational", "Key-Value", "Graph"],
+    correct: [0, 2, 3]
+  },
+  {
+    id: 9, type: "single",
+    text: "In Python, which function is used to find the length of a list?",
+    options: ["size()", "count()", "len()", "length()"],
+    correct: [2]
+  },
+  {
+    id: 10, type: "single",
+    text: "What is the purpose of the 'git clone' command?",
+    options: ["Merge two branches", "Create a new branch", "Copy a remote repository locally", "Push changes to remote"],
+    correct: [2]
+  },
+
+  // --- Page 2 (Q11–Q20) ---
+  {
+    id: 11, type: "single",
+    text: "Which OSI layer is responsible for routing?",
+    options: ["Data Link", "Transport", "Network", "Session"],
+    correct: [2]
+  },
+  {
+    id: 12, type: "multi",
+    text: "Which of the following are Object-Oriented Programming principles? (Select all that apply)",
+    options: ["Encapsulation", "Compilation", "Inheritance", "Polymorphism"],
+    correct: [0, 2, 3]
+  },
+  {
+    id: 13, type: "single",
+    text: "What does SQL stand for?",
+    options: ["Structured Query Language", "Simple Question Logic", "Sequential Query Loop", "System Query Layer"],
+    correct: [0]
+  },
+  {
+    id: 14, type: "single",
+    text: "Which symbol is used for single-line comments in JavaScript?",
+    options: ["#", "//", "/*", "--"],
+    correct: [1]
+  },
+  {
+    id: 15, type: "multi",
+    text: "Which of the following are CSS box model properties? (Select all that apply)",
+    options: ["Margin", "Align", "Padding", "Border"],
+    correct: [0, 2, 3]
+  },
+  {
+    id: 16, type: "single",
+    text: "What is the default port for HTTPS?",
+    options: ["80", "8080", "443", "21"],
+    correct: [2]
+  },
+  {
+    id: 17, type: "single",
+    text: "Which HTML tag is used to create a hyperlink?",
+    options: ["<link>", "<a>", "<href>", "<url>"],
+    correct: [1]
+  },
+  {
+    id: 18, type: "multi",
+    text: "Which of the following are valid Python data types? (Select all that apply)",
+    options: ["Tuple", "Real", "Dictionary", "Character"],
+    correct: [0, 2]
+  },
+  {
+    id: 19, type: "single",
+    text: "In machine learning, what does 'overfitting' mean?",
+    options: [
+      "Model performs well on training data but poorly on new data",
+      "Model performs poorly on training data",
+      "Model is too simple to capture patterns",
+      "Model uses too many training samples"
+    ],
+    correct: [0]
+  },
+  {
+    id: 20, type: "single",
+    text: "Which protocol is used to send emails?",
+    options: ["FTP", "HTTP", "SMTP", "IMAP"],
+    correct: [2]
+  },
+
+  // --- Page 3 (Q21–Q30) ---
+  {
+    id: 21, type: "single",
+    text: "What is the output of 2 ** 10 in Python?",
+    options: ["20", "512", "1024", "100"],
+    correct: [2]
+  },
+  {
+    id: 22, type: "multi",
+    text: "Which of the following are valid React hooks? (Select all that apply)",
+    options: ["useState", "useStyle", "useEffect", "useRouter"],
+    correct: [0, 2]
+  },
+  {
+    id: 23, type: "single",
+    text: "Which design pattern ensures a class has only one instance?",
+    options: ["Factory", "Observer", "Singleton", "Decorator"],
+    correct: [2]
+  },
+  {
+    id: 24, type: "single",
+    text: "In Big-O notation, O(1) represents:",
+    options: ["Linear time", "Constant time", "Quadratic time", "Logarithmic time"],
+    correct: [1]
+  },
+  {
+    id: 25, type: "multi",
+    text: "Which of the following are valid HTTP status codes for client errors? (Select all that apply)",
+    options: ["200", "400", "404", "500"],
+    correct: [1, 2]
+  },
+  {
+    id: 26, type: "single",
+    text: "Which command initializes a new Git repository?",
+    options: ["git start", "git new", "git init", "git create"],
+    correct: [2]
+  },
+  {
+    id: 27, type: "single",
+    text: "What does the 'virtual' keyword do in C++?",
+    options: [
+      "Allocates memory dynamically",
+      "Enables function overriding in derived classes",
+      "Creates an abstract class",
+      "Prevents inheritance"
+    ],
+    correct: [1]
+  },
+  {
+    id: 28, type: "multi",
+    text: "Which of the following are cloud service models? (Select all that apply)",
+    options: ["SaaS", "DaaS", "PaaS", "IaaS"],
+    correct: [0, 2, 3]
+  },
+  {
+    id: 29, type: "single",
+    text: "Which data structure is used for BFS (Breadth First Search)?",
+    options: ["Stack", "Queue", "Heap", "Tree"],
+    correct: [1]
+  },
+  {
+    id: 30, type: "single",
+    text: "What does API stand for?",
+    options: [
+      "Application Programming Interface",
+      "Advanced Protocol Integration",
+      "Automated Program Installer",
+      "Application Process Interaction"
+    ],
+    correct: [0]
+  },
+
+  // --- Page 4 (Q31–Q40) ---
+  {
+    id: 31, type: "single",
+    text: "Which CSS property changes the text color?",
+    options: ["font-color", "text-color", "color", "foreground"],
+    correct: [2]
+  },
+  {
+    id: 32, type: "multi",
+    text: "Which of the following are JavaScript array methods? (Select all that apply)",
+    options: ["map()", "fetch()", "filter()", "reduce()"],
+    correct: [0, 2, 3]
+  },
+  {
+    id: 33, type: "single",
+    text: "Which SQL clause is used to filter records?",
+    options: ["HAVING", "WHERE", "GROUP BY", "ORDER BY"],
+    correct: [1]
+  },
+  {
+    id: 34, type: "single",
+    text: "What is the full form of DNS?",
+    options: [
+      "Dynamic Network Service",
+      "Data Name System",
+      "Domain Name System",
+      "Distributed Node Server"
+    ],
+    correct: [2]
+  },
+  {
+    id: 35, type: "multi",
+    text: "Which of the following are valid ways to declare a function in JavaScript? (Select all that apply)",
+    options: [
+      "function foo() {}",
+      "def foo(): pass",
+      "const foo = () => {}",
+      "const foo = function() {}"
+    ],
+    correct: [0, 2, 3]
+  },
+  {
+    id: 36, type: "single",
+    text: "What is 'encapsulation' in OOP?",
+    options: [
+      "Inheriting properties from a parent class",
+      "Bundling data and methods that operate on that data",
+      "Creating multiple versions of a method",
+      "Hiding the implementation from the interface"
+    ],
+    correct: [1]
+  },
+  {
+    id: 37, type: "single",
+    text: "Which Python library is commonly used for data manipulation?",
+    options: ["NumPy", "Flask", "Pandas", "Django"],
+    correct: [2]
+  },
+  {
+    id: 38, type: "multi",
+    text: "Which are valid features of a RESTful API? (Select all that apply)",
+    options: ["Stateless", "Persistent connections", "Uniform interface", "Client-server architecture"],
+    correct: [0, 2, 3]
+  },
+  {
+    id: 39, type: "single",
+    text: "What is the role of a foreign key in a relational database?",
+    options: [
+      "Uniquely identifies each record",
+      "Links one table to another",
+      "Sorts the table records",
+      "Encrypts sensitive data"
+    ],
+    correct: [1]
+  },
+  {
+    id: 40, type: "single",
+    text: "What does the 'this' keyword refer to in JavaScript?",
+    options: [
+      "The previous function's context",
+      "The global window object always",
+      "The current execution context",
+      "The parent class"
+    ],
+    correct: [2]
+  },
+
+  // --- Page 5 (Q41–Q50) ---
+  {
+    id: 41, type: "single",
+    text: "What is a 'deadlock' in operating systems?",
+    options: [
+      "A process waiting for CPU time",
+      "Two or more processes waiting on each other indefinitely",
+      "Memory overflow due to recursion",
+      "A corrupted system file"
+    ],
+    correct: [1]
+  },
+  {
+    id: 42, type: "multi",
+    text: "Which of the following are types of joins in SQL? (Select all that apply)",
+    options: ["INNER JOIN", "LOOP JOIN", "LEFT JOIN", "FULL OUTER JOIN"],
+    correct: [0, 2, 3]
+  },
+  {
+    id: 43, type: "single",
+    text: "Which algorithm is used in finding the shortest path in a weighted graph?",
+    options: ["DFS", "BFS", "Dijkstra's", "Prim's"],
+    correct: [2]
+  },
+  {
+    id: 44, type: "single",
+    text: "What does 'localhost' refer to?",
+    options: [
+      "The main DNS server",
+      "The network router",
+      "The loopback IP 127.0.0.1",
+      "A cloud hosting service"
+    ],
+    correct: [2]
+  },
+  {
+    id: 45, type: "multi",
+    text: "Which of the following are true about Docker? (Select all that apply)",
+    options: [
+      "It uses containers for app isolation",
+      "It requires a full virtual machine",
+      "Images can be stored in a registry",
+      "It uses a Dockerfile to build images"
+    ],
+    correct: [0, 2, 3]
+  },
+  {
+    id: 46, type: "single",
+    text: "Which HTTP method is idempotent and used to update a resource completely?",
+    options: ["POST", "PATCH", "PUT", "DELETE"],
+    correct: [2]
+  },
+  {
+    id: 47, type: "single",
+    text: "What is a 'closure' in JavaScript?",
+    options: [
+      "A function that has no return value",
+      "A function that retains access to its outer scope",
+      "An immediately invoked function expression",
+      "A method inside a class"
+    ],
+    correct: [1]
+  },
+  {
+    id: 48, type: "multi",
+    text: "Which of the following are CPU scheduling algorithms? (Select all that apply)",
+    options: ["Round Robin", "Paging", "FCFS", "Priority Scheduling"],
+    correct: [0, 2, 3]
+  },
+  {
+    id: 49, type: "single",
+    text: "Which of the following best describes 'polymorphism' in OOP?",
+    options: [
+      "One interface, multiple implementations",
+      "Creating objects from other objects",
+      "Hiding internal state",
+      "Sharing code through inheritance only"
+    ],
+    correct: [0]
+  },
+  {
+    id: 50, type: "multi",
+    text: "Which of the following are features of TypeScript over JavaScript? (Select all that apply)",
+    options: [
+      "Static type checking",
+      "Runs directly in all browsers",
+      "Interfaces and generics",
+      "Compiled to JavaScript"
+    ],
+    correct: [0, 2, 3]
+  }
+];
+
+/* ----------------------------------------------------------------
+   2. STATE
+   ---------------------------------------------------------------- */
+const TOTAL_Q    = 50;
+const PER_PAGE   = 10;
+const TOTAL_PAGES = 5;
+const TOTAL_TIME = 50 * 60; // seconds
+
+let state = {
+  currentPage: 1,       // 1-based
+  answers: {},          // { qId: [optionIndex, ...] }
+  timeLeft: TOTAL_TIME,
+  submitted: false
+};
+
+let timerInterval = null;
+
+/* ----------------------------------------------------------------
+   3. LOCALSTORAGE PERSISTENCE
+   ---------------------------------------------------------------- */
+const LS_KEY = "mcq_state_v2";
+
+function saveState() {
+  localStorage.setItem(LS_KEY, JSON.stringify(state));
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      // Restore if valid & not expired
+      if (s && typeof s.timeLeft === "number" && s.timeLeft > 0 && !s.submitted) {
+        state = s;
+      } else if (s && s.submitted) {
+        // Reset if previously submitted
+        localStorage.removeItem(LS_KEY);
+      }
+    }
+  } catch(e) { /* ignore */ }
+}
+
+/* ----------------------------------------------------------------
+   4. TIMER
+   ---------------------------------------------------------------- */
+function formatTime(secs) {
+  const m = Math.floor(secs / 60).toString().padStart(2, "0");
+  const s = (secs % 60).toString().padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function startTimer() {
+  const box = document.getElementById("timer-box");
+  const disp = document.getElementById("timer-display");
+
+  if (timerInterval) clearInterval(timerInterval);
+
+  timerInterval = setInterval(() => {
+    if (state.timeLeft <= 0) {
+      clearInterval(timerInterval);
+      autoSubmit();
+      return;
+    }
+    state.timeLeft--;
+    saveState();
+    disp.textContent = formatTime(state.timeLeft);
+
+    // Warning colours
+    box.classList.remove("warn", "danger");
+    if (state.timeLeft <= 60)       box.classList.add("danger");
+    else if (state.timeLeft <= 300) box.classList.add("warn");
+  }, 1000);
+
+  disp.textContent = formatTime(state.timeLeft);
+}
+
+function autoSubmit() {
+  if (state.submitted) return;
+  alert("⏰ Time is up! Auto-submitting your test now.");
+  finalSubmit();
+}
+
+/* ----------------------------------------------------------------
+   5. RENDER QUIZ PAGE
+   ---------------------------------------------------------------- */
+function getPageQuestions(page) {
+  const start = (page - 1) * PER_PAGE;
+  return QUESTIONS.slice(start, start + PER_PAGE);
+}
+
+function renderPage() {
+  const page = state.currentPage;
+  const qs   = getPageQuestions(page);
+
+  /* Update header */
+  const start = (page - 1) * PER_PAGE + 1;
+  const end   = start + PER_PAGE - 1;
+  document.getElementById("page-label").textContent = page;
+  document.getElementById("q-range").textContent   = `${start}–${end}`;
+  document.getElementById("progress-fill").style.width = `${(page / TOTAL_PAGES) * 100}%`;
+
+  /* Show/hide final submit */
+  document.getElementById("btn-final").style.display = (page === TOTAL_PAGES) ? "inline-flex" : "none";
+  document.getElementById("btn-next").style.display  = (page < TOTAL_PAGES)  ? "inline-flex" : "none";
+  document.getElementById("btn-prev").disabled = (page === 1);
+
+  /* Build question cards */
+  const container = document.getElementById("questions-container");
+  container.innerHTML = "";
+
+  qs.forEach((q, idx) => {
+    const qNum = start + idx; // 1-based global number
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.id = `qcard-${q.id}`;
+
+    const tag  = q.type === "multi" ? "Multi-select" : "Single-select";
+    card.innerHTML = `
+      <div class="question-header">
+        <div class="q-num">Q${qNum}</div>
+        <div class="q-text">${q.text}</div>
+        <div class="q-tag">${tag}</div>
+      </div>
+      <div class="options" id="opts-${q.id}"></div>
+    `;
+    container.appendChild(card);
+
+    const optsDiv = card.querySelector(`#opts-${q.id}`);
+    const labels  = ["A", "B", "C", "D"];
+    const selected = state.answers[q.id] || [];
+
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.className = `option-btn${q.type === "multi" ? " multi-type" : ""}${selected.includes(i) ? " selected" : ""}`;
+      btn.innerHTML = `<span class="opt-indicator">${labels[i]}</span>${opt}`;
+      btn.addEventListener("click", () => toggleOption(q, i));
+      optsDiv.appendChild(btn);
+    });
+  });
+
+  renderPalette();
+}
+
+/* ----------------------------------------------------------------
+   6. TOGGLE OPTION SELECTION
+   ---------------------------------------------------------------- */
+function toggleOption(q, optIndex) {
+  if (!state.answers[q.id]) state.answers[q.id] = [];
+  const sel = state.answers[q.id];
+
+  if (q.type === "single") {
+    // Single select: toggle off if same, else replace
+    if (sel.includes(optIndex)) {
+      state.answers[q.id] = [];
+    } else {
+      state.answers[q.id] = [optIndex];
+    }
+  } else {
+    // Multi select: toggle individual option
+    const idx = sel.indexOf(optIndex);
+    if (idx > -1) {
+      sel.splice(idx, 1);
+    } else {
+      sel.push(optIndex);
+    }
+  }
+
+  saveState();
+  refreshOptions(q);
+  refreshPaletteDot(q.id);
+}
+
+function refreshOptions(q) {
+  const optsDiv = document.getElementById(`opts-${q.id}`);
+  if (!optsDiv) return;
+  const selected = state.answers[q.id] || [];
+  const btns     = optsDiv.querySelectorAll(".option-btn");
+  btns.forEach((btn, i) => {
+    btn.classList.toggle("selected", selected.includes(i));
+  });
+}
+
+/* ----------------------------------------------------------------
+   7. ANSWER PALETTE
+   ---------------------------------------------------------------- */
+function renderPalette() {
+  const palette = document.getElementById("answer-palette");
+  palette.innerHTML = "";
+
+  QUESTIONS.forEach((q, idx) => {
+    const dot = document.createElement("div");
+    dot.className = "palette-dot";
+    dot.id        = `pd-${q.id}`;
+    dot.textContent = idx + 1;
+
+    const answered = state.answers[q.id] && state.answers[q.id].length > 0;
+    if (answered) dot.classList.add("answered");
+
+    // Highlight current page dots
+    const pg = Math.floor(idx / PER_PAGE) + 1;
+    if (pg === state.currentPage) dot.classList.add("current");
+
+    // Click to jump (go to the page of that question)
+    dot.addEventListener("click", () => {
+      state.currentPage = pg;
+      renderPage();
+    });
+
+    palette.appendChild(dot);
+  });
+}
+
+function refreshPaletteDot(qId) {
+  const dot = document.getElementById(`pd-${qId}`);
+  if (!dot) return;
+  const answered = state.answers[qId] && state.answers[qId].length > 0;
+  dot.classList.toggle("answered", answered);
+}
+
+/* ----------------------------------------------------------------
+   8. PAGE NAVIGATION
+   ---------------------------------------------------------------- */
+function goPage(dir) {
+  const newPage = state.currentPage + dir;
+  if (newPage < 1 || newPage > TOTAL_PAGES) return;
+  state.currentPage = newPage;
+  saveState();
+  renderPage();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ----------------------------------------------------------------
+   9. CALCULATE SCORE FOR A SET OF QUESTIONS
+   ---------------------------------------------------------------- */
+function calcScore(questionList) {
+  let correct = 0, wrong = 0, skip = 0;
+  const details = [];
+
+  questionList.forEach(q => {
+    const userAns    = (state.answers[q.id] || []).slice().sort();
+    const correctAns = q.correct.slice().sort();
+    const isSkip     = userAns.length === 0;
+
+    let status;
+    if (isSkip) {
+      status = "skip";
+      skip++;
+    } else if (JSON.stringify(userAns) === JSON.stringify(correctAns)) {
+      status = "correct";
+      correct++;
+    } else {
+      status = "wrong";
+      wrong++;
+    }
+    details.push({ q, userAns, correctAns, status });
+  });
+
+  return { correct, wrong, skip, total: questionList.length, details };
+}
+
+/* ----------------------------------------------------------------
+   10. RENDER RESULT PAGE
+   ---------------------------------------------------------------- */
+function showResult(title, questionList, isFinal) {
+  // Hide quiz, show result
+  document.getElementById("quiz-page").style.display   = "none";
+  document.getElementById("result-page").style.display = "block";
+
+  if (isFinal) {
+    // Stop timer on final submit
+    if (timerInterval) clearInterval(timerInterval);
+    state.submitted = true;
+    saveState();
+    // Hide back button
+    document.getElementById("back-btn").style.display = "none";
+  } else {
+    document.getElementById("back-btn").style.display = "inline-flex";
+  }
+
+  const { correct, wrong, skip, total, details } = calcScore(questionList);
+  const pct = Math.round((correct / total) * 100);
+
+  document.getElementById("result-title").textContent     = title;
+  document.getElementById("result-score-num").textContent = correct;
+  document.getElementById("result-score-denom").textContent = `/ ${total}`;
+  document.getElementById("result-pct").textContent       = `${pct}% Correct`;
+
+  // Score ring colour
+  const ring = document.querySelector(".score-ring");
+  ring.style.borderColor = pct >= 70 ? "var(--correct)" : pct >= 40 ? "var(--warn)" : "var(--wrong)";
+  document.getElementById("result-score-num").style.color = pct >= 70 ? "var(--correct)" : pct >= 40 ? "var(--warn)" : "var(--wrong)";
+
+  // Stat boxes
+  document.getElementById("stat-row").innerHTML = `
+    <div class="stat-box stat-correct"><div class="stat-val">${correct}</div><div class="stat-lbl">Correct</div></div>
+    <div class="stat-box stat-wrong"><div class="stat-val">${wrong}</div><div class="stat-lbl">Wrong</div></div>
+    <div class="stat-box stat-skip"><div class="stat-val">${skip}</div><div class="stat-lbl">Skipped</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--accent2)">${total}</div><div class="stat-lbl">Total</div></div>
+  `;
+
+  // Question details
+  const container = document.getElementById("result-questions-container");
+  container.innerHTML = "";
+  const labels = ["A", "B", "C", "D"];
+
+  details.forEach(({ q, userAns, correctAns, status }, idx) => {
+    const globalNum = QUESTIONS.findIndex(x => x.id === q.id) + 1;
+    const card      = document.createElement("div");
+    card.className  = `result-q-card rq-${status}`;
+
+    let badgeClass, badgeIcon, badgeTxt;
+    if (status === "correct") { badgeClass = "badge-correct"; badgeIcon = "✓"; badgeTxt = "Correct"; }
+    else if (status === "wrong") { badgeClass = "badge-wrong"; badgeIcon = "✗"; badgeTxt = "Incorrect"; }
+    else { badgeClass = "badge-skip"; badgeIcon = "–"; badgeTxt = "Not Answered"; }
+
+    card.innerHTML = `
+      <div class="result-badge ${badgeClass}">${badgeIcon} ${badgeTxt}</div>
+      <div class="result-q-text">Q${globalNum}. ${q.text}</div>
+    `;
+
+    // Show all options with colour coding
+    const optsDiv = document.createElement("div");
+
+    // Show all options
+    q.options.forEach((opt, i) => {
+      const isUser    = userAns.includes(i);
+      const isCorrect = correctAns.includes(i);
+      const div       = document.createElement("div");
+      div.className   = "result-opt";
+
+      if (isUser && isCorrect)   div.classList.add("ro-both");
+      else if (isUser)           div.classList.add("ro-wrong");
+      else if (isCorrect)        div.classList.add("ro-correct");
+
+      div.textContent = `${labels[i]}. ${opt}`;
+      if (isUser)    div.textContent += " ← Your answer";
+      if (!isUser && isCorrect) div.textContent += " ← Correct";
+      optsDiv.appendChild(div);
+    });
+
+    card.appendChild(optsDiv);
+    container.appendChild(card);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ----------------------------------------------------------------
+   11. SUBMIT ACTIONS
+   ---------------------------------------------------------------- */
+function submitPage() {
+  const page = state.currentPage;
+  const qs   = getPageQuestions(page);
+  showResult(`Page ${page} Result (Questions ${(page-1)*10+1}–${page*10})`, qs, false);
+}
+
+function finalSubmit() {
+  if (!confirm("Are you sure you want to submit all 50 questions? This action cannot be undone.")) return;
+  showResult("Final Result — All 50 Questions", QUESTIONS, true);
+}
+
+/* ----------------------------------------------------------------
+   12. BACK TO QUIZ
+   ---------------------------------------------------------------- */
+function backToQuiz() {
+  document.getElementById("result-page").style.display = "none";
+  document.getElementById("quiz-page").style.display   = "block";
+  renderPage();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ----------------------------------------------------------------
+   13. INIT
+   ---------------------------------------------------------------- */
+function init() {
+  loadState();
+  renderPage();
+  startTimer();
+}
+
+// Boot
+init();
+</script>
+<script src="script.js"></script>
+</body>
+</html>

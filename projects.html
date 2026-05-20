@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — codyVerse</title>
+  <link rel="stylesheet" href="project-css.css" />
+  <link rel="stylesheet" href="style.css"> 
+  
+</head>
+<body>
+      <!--  header  -->
+    <div id="header"></div>
+<br><br><br>
+
+    <!--    FILTER BAR       -->
+  <section class="filter-section">
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">
+        <span class="btn-dot"></span>All Projects
+      </button>
+      <button class="filter-btn" data-filter="frontend">
+        <span class="btn-dot"></span>Frontend
+      </button>
+      <button class="filter-btn" data-filter="backend">
+        <span class="btn-dot"></span>Backend
+      </button>
+      <button class="filter-btn" data-filter="fullstack">
+        <span class="btn-dot"></span>Full Stack
+      </button>
+    </div>
+  </section>
+
+  <!--   CATEGORY: FRONTEND     -->
+  <main class="projects-main">
+
+    <div class="category-label" data-category="frontend">
+      <span class="cat-line"></span>
+      <span class="cat-text">Frontend</span>
+      <span class="cat-count">02</span>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+
+      <!-- PROJECT 1: Neon Dashboard -->
+      <article class="project-card" data-category="frontend" data-aos>
+        <div class="card-inner">
+
+          <!-- Preview -->
+          <div class="card-preview">
+            <div class="preview-mock frontend-preview">
+              <div class="mock-bar">
+                <span></span><span></span><span></span>
+                <div class="mock-url">neon-dashboard.dev</div>
+              </div>
+              <div class="mock-body">
+                <div class="mock-sidebar">
+                  <div class="mock-nav-item active-nav"></div>
+                  <div class="mock-nav-item"></div>
+                  <div class="mock-nav-item"></div>
+                  <div class="mock-nav-item"></div>
+                </div>
+                <div class="mock-content">
+                  <div class="mock-stats">
+                    <div class="mock-stat s1"></div>
+                    <div class="mock-stat s2"></div>
+                    <div class="mock-stat s3"></div>
+                  </div>
+                  <div class="mock-chart"></div>
+                </div>
+              </div>
+            </div>
+            <div class="preview-overlay">
+              <span class="preview-tag">Live Preview</span>
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="card-info">
+            <div class="card-header">
+              <span class="project-tag frontend-tag">Frontend</span>
+              <div class="card-links">
+                <a href="#" class="icon-link" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+                <a href="#" class="icon-link" title="Live Demo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">Neon Analytics Dashboard</h3>
+            <p class="card-desc">A real-time analytics dashboard with animated charts, dark glassmorphism UI, and live data updates — built with vanilla JS and CSS animations.</p>
+            <div class="tech-pills">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Chart.js</span>
+            </div>
+          </div>
+
+          <!-- Code Box -->
+          <div class="code-box">
+            <div class="code-box-header">
+              <span class="code-label">⟨/⟩ Source Code</span>
+              <div class="code-tabs">
+                <button class="code-tab active" data-tab="html">HTML</button>
+                <button class="code-tab" data-tab="css">CSS</button>
+                <button class="code-tab" data-tab="js">JS</button>
+              </div>
+              <button class="copy-btn" title="Copy code">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <div class="code-editor">
+              <div class="editor-gutter"></div>
+              <pre class="code-content" data-html='&lt;<span class="t-tag">div</span> <span class="t-attr">class</span>=<span class="t-str">"dashboard"</span>&gt;
+  &lt;<span class="t-tag">header</span> <span class="t-attr">class</span>=<span class="t-str">"dash-header"</span>&gt;
+    &lt;<span class="t-tag">h1</span>&gt;<span class="t-str">Analytics</span>&lt;/<span class="t-tag">h1</span>&gt;
+    &lt;<span class="t-tag">div</span> <span class="t-attr">class</span>=<span class="t-str">"live-badge"</span>&gt;● LIVE&lt;/<span class="t-tag">div</span>&gt;
+  &lt;/<span class="t-tag">header</span>&gt;
+  &lt;<span class="t-tag">div</span> <span class="t-attr">class</span>=<span class="t-str">"stats-grid"</span>&gt;
+    &lt;<span class="t-tag">div</span> <span class="t-attr">class</span>=<span class="t-str">"stat-card"</span>&gt;
+      &lt;<span class="t-tag">span</span> <span class="t-attr">class</span>=<span class="t-str">"stat-val"</span>&gt;<span class="t-num">24.5k</span>&lt;/<span class="t-tag">span</span>&gt;
+      &lt;<span class="t-tag">span</span> <span class="t-attr">class</span>=<span class="t-str">"stat-lbl"</span>&gt;Users&lt;/<span class="t-tag">span</span>&gt;
+    &lt;/<span class="t-tag">div</span>&gt;
+  &lt;/<span class="t-tag">div</span>&gt;
+&lt;/<span class="t-tag">div</span>&gt;' data-css=<span class="t-str">'.dashboard {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.stat-card {
+  background: rgba(99,102,241,0.15);
+  border-radius: 12px;
+  padding: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px rgba(99,102,241,0.3);
+}'</span> data-js=<span class="t-str">'const updateStats = async () => {
+  const res = await fetch("/api/stats");
+  const data = await res.json();
+
+  document.querySelectorAll(
+    ".stat-val"
+  ).forEach((el, i) => {
+    animateCounter(
+      el,
+      data.values[i]
+    );
+  });
+};
+
+const animateCounter = (el, target) => {
+  let start = 0;
+  const step = target / 60;
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) {
+      el.textContent = target;
+      clearInterval(timer);
+    } else {
+      el.textContent =
+        Math.floor(start);
+    }
+  }, 16);
+};
+
+setInterval(updateStats, 5000);'</span>>&lt;<span class="t-tag">div</span> <span class="t-attr">class</span>=<span class="t-str">"dashboard"</span>&gt;
+  &lt;<span class="t-tag">header</span> <span class="t-attr">class</span>=<span class="t-str">"dash-header"</span>&gt;
+    &lt;<span class="t-tag">h1</span>&gt;<span class="t-str">Analytics</span>&lt;/<span class="t-tag">h1</span>&gt;
+    &lt;<span class="t-tag">div</span> <span class="t-attr">class</span>=<span class="t-str">"live-badge"</span>&gt;● LIVE&lt;/<span class="t-tag">div</span>&gt;
+  &lt;/<span class="t-tag">header</span>&gt;
+  &lt;<span class="t-tag">div</span> <span class="t-attr">class</span>=<span class="t-str">"stats-grid"</span>&gt;
+    &lt;<span class="t-tag">div</span> <span class="t-attr">class</span>=<span class="t-str">"stat-card"</span>&gt;
+      &lt;<span class="t-tag">span</span> <span class="t-attr">class</span>=<span class="t-str">"stat-val"</span>&gt;<span class="t-num">24.5k</span>&lt;/<span class="t-tag">span</span>&gt;
+      &lt;<span class="t-tag">span</span> <span class="t-attr">class</span>=<span class="t-str">"stat-lbl"</span>&gt;Users&lt;/<span class="t-tag">span</span>&gt;
+    &lt;/<span class="t-tag">div</span>&gt;
+  &lt;/<span class="t-tag">div</span>&gt;
+&lt;/<span class="t-tag">div</span>&gt;</pre>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- PROJECT 2: Particle Portfolio -->
+      <article class="project-card" data-category="frontend" data-aos>
+        <div class="card-inner">
+
+          <div class="card-preview">
+            <div class="preview-mock portfolio-preview">
+              <div class="mock-bar">
+                <span></span><span></span><span></span>
+                <div class="mock-url">particle-folio.io</div>
+              </div>
+              <div class="portfolio-hero-mock">
+                <div class="particle" style="--x:20%;--y:30%;--s:6px;--d:1.2s"></div>
+                <div class="particle" style="--x:70%;--y:20%;--s:4px;--d:0.8s"></div>
+                <div class="particle" style="--x:50%;--y:60%;--s:8px;--d:1.8s"></div>
+                <div class="particle" style="--x:85%;--y:55%;--s:5px;--d:0.5s"></div>
+                <div class="particle" style="--x:15%;--y:75%;--s:3px;--d:2s"></div>
+                <div class="mock-center-text">
+                  <div class="mct-name"></div>
+                  <div class="mct-role"></div>
+                </div>
+              </div>
+            </div>
+            <div class="preview-overlay"><span class="preview-tag">Live Preview</span></div>
+          </div>
+
+          <div class="card-info">
+            <div class="card-header">
+              <span class="project-tag frontend-tag">Frontend</span>
+              <div class="card-links">
+                <a href="#" class="icon-link"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
+                <a href="#" class="icon-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+              </div>
+            </div>
+            <h3 class="card-title">Particle Portfolio</h3>
+            <p class="card-desc">An immersive portfolio site featuring a WebGL particle canvas background, magnetic cursor effects, and silky-smooth scroll transitions.</p>
+            <div class="tech-pills">
+              <span>HTML5</span><span>CSS3</span><span>Canvas API</span><span>GSAP</span>
+            </div>
+          </div>
+
+          <div class="code-box">
+            <div class="code-box-header">
+              <span class="code-label">⟨/⟩ Source Code</span>
+              <div class="code-tabs">
+                <button class="code-tab active" data-tab="html">HTML</button>
+                <button class="code-tab" data-tab="css">CSS</button>
+                <button class="code-tab" data-tab="js">JS</button>
+              </div>
+              <button class="copy-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+            </div>
+            <div class="code-editor">
+              <div class="editor-gutter"></div>
+              <pre class="code-content"
+data-html='&lt;<span class="t-tag">canvas</span> <span class="t-attr">id</span>=<span class="t-str">"particleCanvas"</span>&gt;&lt;/<span class="t-tag">canvas</span>&gt;
+&lt;<span class="t-tag">section</span> <span class="t-attr">class</span>=<span class="t-str">"hero"</span>&gt;
+  &lt;<span class="t-tag">div</span> <span class="t-attr">class</span>=<span class="t-str">"hero-content"</span>&gt;
+    &lt;<span class="t-tag">h1</span> <span class="t-attr">data-magnetic</span>&gt;
+      Hello, I&#39;m &lt;<span class="t-tag">span</span>&gt;Alex&lt;/<span class="t-tag">span</span>&gt;
+    &lt;/<span class="t-tag">h1</span>&gt;
+    &lt;<span class="t-tag">p</span>&gt;Creative Developer&lt;/<span class="t-tag">p</span>&gt;
+  &lt;/<span class="t-tag">div</span>&gt;
+&lt;/<span class="t-tag">section</span>&gt;'
+data-css='.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#particleCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-magnetic] {
+  display: inline-block;
+  transition: transform 0.3s
+    cubic-bezier(0.23, 1, 0.32, 1);
+}'
+data-js='const canvas = document.getElementById(
+  "particleCanvas"
+);
+const ctx = canvas.getContext("2d");
+const particles = [];
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 3 + 1;
+    this.speedX = (Math.random()-0.5)*0.5;
+    this.speedY = (Math.random()-0.5)*0.5;
+    this.opacity = Math.random() * 0.6 + 0.2;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > canvas.width
+      || this.y < 0
+      || this.y > canvas.height)
+      this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fillStyle = `rgba(99,102,241,
+      ${this.opacity})`;
+    ctx.fill();
+  }
+}'>
+&lt;<span class="t-tag">canvas</span> <span class="t-attr">id</span>=<span class="t-str">"particleCanvas"</span>&gt;&lt;/<span class="t-tag">canvas</span>&gt;
+&lt;<span class="t-tag">section</span> <span class="t-attr">class</span>=<span class="t-str">"hero"</span>&gt;
+  &lt;<span class="t-tag">div</span> <span class="t-attr">class</span>=<span class="t-str">"hero-content"</span>&gt;
+    &lt;<span class="t-tag">h1</span> <span class="t-attr">data-magnetic</span>&gt;
+      Hello, I&#39;m &lt;<span class="t-tag">span</span>&gt;Alex&lt;/<span class="t-tag">span</span>&gt;
+    &lt;/<span class="t-tag">h1</span>&gt;
+    &lt;<span class="t-tag">p</span>&gt;Creative Developer&lt;/<span class="t-tag">p</span>&gt;
+  &lt;/<span class="t-tag">div</span>&gt;
+&lt;/<span class="t-tag">section</span>&gt;</pre>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+    </div><!-- /projects-grid -->
+
+    <!-- ═══ BACKEND ═══ -->
+    <div class="category-label" data-category="backend">
+      <span class="cat-line"></span>
+      <span class="cat-text">Backend</span>
+      <span class="cat-count">01</span>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 3: REST API Engine -->
+      <article class="project-card" data-category="backend" data-aos>
+        <div class="card-inner">
+
+          <div class="card-preview">
+            <div class="preview-mock api-preview">
+              <div class="mock-bar">
+                <span></span><span></span><span></span>
+                <div class="mock-url">api.restengine.io/v2</div>
+              </div>
+              <div class="api-mock-body">
+                <div class="api-route"><span class="method get">GET</span><span class="route-path">/api/users</span><span class="status-ok">200</span></div>
+                <div class="api-route"><span class="method post">POST</span><span class="route-path">/api/auth/login</span><span class="status-ok">201</span></div>
+                <div class="api-route"><span class="method put">PUT</span><span class="route-path">/api/users/:id</span><span class="status-ok">200</span></div>
+                <div class="api-route"><span class="method del">DEL</span><span class="route-path">/api/posts/:id</span><span class="status-err">403</span></div>
+                <div class="api-response-mock">
+                  <span class="t-key">"status"</span>: <span class="t-str">"success"</span>,
+                  <span class="t-key">"data"</span>: [...]
+                </div>
+              </div>
+            </div>
+            <div class="preview-overlay"><span class="preview-tag">API Docs</span></div>
+          </div>
+
+          <div class="card-info">
+            <div class="card-header">
+              <span class="project-tag backend-tag">Backend</span>
+              <div class="card-links">
+                <a href="#" class="icon-link"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
+                <a href="#" class="icon-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+              </div>
+            </div>
+            <h3 class="card-title">REST API Engine</h3>
+            <p class="card-desc">A production-ready Node.js REST API with JWT auth, rate limiting, role-based access control, and Swagger auto-documentation.</p>
+            <div class="tech-pills">
+              <span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span>
+            </div>
+          </div>
+
+          <div class="code-box">
+            <div class="code-box-header">
+              <span class="code-label">⟨/⟩ Source Code</span>
+              <div class="code-tabs">
+                <button class="code-tab active" data-tab="html">Routes</button>
+                <button class="code-tab" data-tab="css">Middleware</button>
+                <button class="code-tab" data-tab="js">Model</button>
+              </div>
+              <button class="copy-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+            </div>
+            <div class="code-editor">
+              <div class="editor-gutter"></div>
+              <pre class="code-content"
+data-html='<span class="t-cmt">// routes/users.js</span>
+<span class="t-kw">const</span> router = require(<span class="t-str">"express"</span>).Router();
+<span class="t-kw">const</span> { protect, admin } =
+  require(<span class="t-str">"../middleware/auth"</span>);
+<span class="t-kw">const</span> {
+  getUsers, getUserById,
+  updateUser, deleteUser
+} = require(<span class="t-str">"../controllers/users"</span>);
+
+router
+  .route(<span class="t-str">"/"</span>)
+  .get(protect, admin, getUsers);
+
+router
+  .route(<span class="t-str">"/:id"</span>)
+  .get(protect, getUserById)
+  .put(protect, updateUser)
+  .delete(protect, admin, deleteUser);
+
+module.exports = router;'
+data-css='<span class="t-cmt">// middleware/auth.js</span>
+<span class="t-kw">const</span> jwt = require(<span class="t-str">"jsonwebtoken"</span>);
+<span class="t-kw">const</span> User =
+  require(<span class="t-str">"../models/User"</span>);
+
+exports.protect = async (req, res, next) => {
+  <span class="t-kw">let</span> token;
+  <span class="t-kw">if</span> (req.headers.authorization
+    ?.startsWith(<span class="t-str">"Bearer"</span>)) {
+    token = req.headers
+      .authorization.split(<span class="t-str">" "</span>)[<span class="t-num">1</span>];
+  }
+  <span class="t-kw">if</span> (!token) <span class="t-kw">return</span> res
+    .status(<span class="t-num">401</span>)
+    .json({ msg: <span class="t-str">"Not authorized"</span> });
+  <span class="t-kw">try</span> {
+    <span class="t-kw">const</span> decoded = jwt.verify(
+      token, process.env.JWT_SECRET
+    );
+    req.user = await User
+      .findById(decoded.id);
+    next();
+  } <span class="t-kw">catch</span> {
+    res.status(<span class="t-num">401</span>)
+      .json({ msg: <span class="t-str">"Token invalid"</span> });
+  }
+};'
+data-js='<span class="t-cmt">// models/User.js</span>
+<span class="t-kw">const</span> mongoose =
+  require(<span class="t-str">"mongoose"</span>);
+<span class="t-kw">const</span> bcrypt =
+  require(<span class="t-str">"bcryptjs"</span>);
+
+<span class="t-kw">const</span> UserSchema = <span class="t-kw">new</span>
+  mongoose.Schema({
+    name: {
+      type: String,
+      required: [<span class="t-kw">true</span>, <span class="t-str">"Name required"</span>]
+    },
+    email: {
+      type: String,
+      unique: <span class="t-kw">true</span>,
+      match: [/^\S+@\S+\.\S+$/,
+        <span class="t-str">"Invalid email"</span>]
+    },
+    password: {
+      type: String,
+      minlength: <span class="t-num">6</span>,
+      select: <span class="t-kw">false</span>
+    },
+    role: {
+      type: String,
+      enum: [<span class="t-str">"user"</span>, <span class="t-str">"admin"</span>],
+      default: <span class="t-str">"user"</span>
+    }
+  }, { timestamps: <span class="t-kw">true</span> });'><span class="t-cmt">// routes/users.js</span>
+<span class="t-kw">const</span> router = require(<span class="t-str">"express"</span>).Router();
+<span class="t-kw">const</span> { protect, admin } =
+  require(<span class="t-str">"../middleware/auth"</span>);
+<span class="t-kw">const</span> {
+  getUsers, getUserById,
+  updateUser, deleteUser
+} = require(<span class="t-str">"../controllers/users"</span>);
+
+router
+  .route(<span class="t-str">"/"</span>)
+  .get(protect, admin, getUsers);
+
+router
+  .route(<span class="t-str">"/:id"</span>)
+  .get(protect, getUserById)
+  .put(protect, updateUser)
+  .delete(protect, admin, deleteUser);
+
+module.exports = router;</pre>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ═══ FULL STACK ═══ -->
+    <div class="category-label" data-category="fullstack">
+      <span class="cat-line"></span>
+      <span class="cat-text">Full Stack</span>
+      <span class="cat-count">01</span>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 4: DevConnect -->
+      <article class="project-card project-wide" data-category="fullstack" data-aos>
+        <div class="card-inner">
+
+          <div class="card-preview wide-preview">
+            <div class="preview-mock devconnect-preview">
+              <div class="mock-bar">
+                <span></span><span></span><span></span>
+                <div class="mock-url">devconnect.app</div>
+              </div>
+              <div class="devconnect-body">
+                <div class="dc-sidebar">
+                  <div class="dc-avatar"></div>
+                  <div class="dc-nav">
+                    <div class="dc-navitem active-dc"></div>
+                    <div class="dc-navitem"></div>
+                    <div class="dc-navitem"></div>
+                  </div>
+                </div>
+                <div class="dc-main">
+                  <div class="dc-post">
+                    <div class="dc-post-avatar"></div>
+                    <div class="dc-post-lines">
+                      <div class="dcpl long"></div>
+                      <div class="dcpl short"></div>
+                    </div>
+                  </div>
+                  <div class="dc-post">
+                    <div class="dc-post-avatar av2"></div>
+                    <div class="dc-post-lines">
+                      <div class="dcpl medium"></div>
+                      <div class="dcpl short"></div>
+                    </div>
+                  </div>
+                  <div class="dc-post">
+                    <div class="dc-post-avatar av3"></div>
+                    <div class="dc-post-lines">
+                      <div class="dcpl long"></div>
+                      <div class="dcpl medium"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="dc-aside">
+                  <div class="dc-widget">
+                    <div class="dcw-title"></div>
+                    <div class="dcw-item"></div>
+                    <div class="dcw-item"></div>
+                    <div class="dcw-item"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="preview-overlay"><span class="preview-tag">Live App</span></div>
+          </div>
+
+          <div class="card-info">
+            <div class="card-header">
+              <span class="project-tag fullstack-tag">Full Stack</span>
+              <div class="card-links">
+                <a href="#" class="icon-link"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
+                <a href="#" class="icon-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+              </div>
+            </div>
+            <h3 class="card-title">DevConnect — Social Platform</h3>
+            <p class="card-desc">A full-stack developer social network featuring real-time chat via Socket.io, GitHub OAuth, post feeds with reactions, and a skill matching algorithm. Built on the MERN stack with Redis caching.</p>
+            <div class="tech-pills">
+              <span>React</span><span>Node.js</span><span>MongoDB</span><span>Socket.io</span><span>Redis</span><span>OAuth</span>
+            </div>
+          </div>
+
+          <div class="code-box">
+            <div class="code-box-header">
+              <span class="code-label">⟨/⟩ Source Code</span>
+              <div class="code-tabs">
+                <button class="code-tab active" data-tab="html">Frontend</button>
+                <button class="code-tab" data-tab="css">Socket</button>
+                <button class="code-tab" data-tab="js">Schema</button>
+              </div>
+              <button class="copy-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+            </div>
+            <div class="code-editor">
+              <div class="editor-gutter"></div>
+              <pre class="code-content"
+data-html='<span class="t-cmt">// ChatWindow.jsx</span>
+<span class="t-kw">import</span> { useState, useEffect, useRef }
+  <span class="t-kw">from</span> <span class="t-str">"react"</span>;
+<span class="t-kw">import</span> { socket } <span class="t-kw">from</span> <span class="t-str">"../socket"</span>;
+
+<span class="t-kw">export default function</span> ChatWindow({
+  roomId, userId
+}) {
+  <span class="t-kw">const</span> [messages, setMessages] =
+    useState([]);
+  <span class="t-kw">const</span> bottomRef = useRef(<span class="t-kw">null</span>);
+
+  useEffect(() => {
+    socket.emit(<span class="t-str">"join_room"</span>, roomId);
+    socket.on(<span class="t-str">"receive_message"</span>, (msg) => {
+      setMessages(prev =>
+        [...prev, msg]);
+    });
+    <span class="t-kw">return</span> () =>
+      socket.off(<span class="t-str">"receive_message"</span>);
+  }, [roomId]);
+
+  <span class="t-kw">return</span> (
+    &lt;<span class="t-tag">div</span> <span class="t-attr">className</span>=<span class="t-str">"chat-window"</span>&gt;
+      {messages.map(m =>
+        &lt;<span class="t-tag">Message</span>
+          key={m._id}
+          data={m}
+          own={m.sender===userId}
+        /&gt;)}
+    &lt;/<span class="t-tag">div</span>&gt;
+  );
+}'
+data-css='<span class="t-cmt">// server/socket.js</span>
+<span class="t-kw">const</span> initSocket = (server) => {
+  <span class="t-kw">const</span> io = require(<span class="t-str">"socket.io"</span>)(server, {
+    cors: { origin: process.env.CLIENT_URL }
+  });
+
+  io.use(async (socket, next) => {
+    <span class="t-kw">const</span> token =
+      socket.handshake.auth.token;
+    <span class="t-kw">try</span> {
+      socket.user = jwt.verify(
+        token,
+        process.env.JWT_SECRET
+      );
+      next();
+    } <span class="t-kw">catch</span> {
+      next(<span class="t-kw">new</span> Error(<span class="t-str">"Auth failed"</span>));
+    }
+  });
+
+  io.on(<span class="t-str">"connection"</span>, (socket) => {
+    socket.on(<span class="t-str">"join_room"</span>, (roomId) => {
+      socket.join(roomId);
+    });
+    socket.on(<span class="t-str">"send_message"</span>, (data) => {
+      io.to(data.room)
+        .emit(<span class="t-str">"receive_message"</span>, data);
+      Message.create(data);
+    });
+  });
+};'
+data-js='<span class="t-cmt">// models/Post.js</span>
+<span class="t-kw">const</span> PostSchema = <span class="t-kw">new</span>
+  mongoose.Schema({
+    author: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: <span class="t-str">"User"</span>,
+      required: <span class="t-kw">true</span>
+    },
+    content: {
+      type: String,
+      maxlength: [<span class="t-num">500</span>,
+        <span class="t-str">"Too long"</span>]
+    },
+    reactions: [{
+      user: {
+        type: mongoose.Schema
+          .Types.ObjectId,
+        ref: <span class="t-str">"User"</span>
+      },
+      type: {
+        type: String,
+        enum: [<span class="t-str">"like"</span>,<span class="t-str">"fire"</span>,<span class="t-str">"wow"</span>]
+      }
+    }],
+    tags: [String]
+  }, {
+    timestamps: <span class="t-kw">true</span>,
+    toJSON: { virtuals: <span class="t-kw">true</span> }
+  });'><span class="t-cmt">// ChatWindow.jsx</span>
+<span class="t-kw">import</span> { useState, useEffect, useRef }
+  <span class="t-kw">from</span> <span class="t-str">"react"</span>;
+<span class="t-kw">import</span> { socket } <span class="t-kw">from</span> <span class="t-str">"../socket"</span>;
+
+<span class="t-kw">export default function</span> ChatWindow({
+  roomId, userId
+}) {
+  <span class="t-kw">const</span> [messages, setMessages] =
+    useState([]);
+  <span class="t-kw">const</span> bottomRef = useRef(<span class="t-kw">null</span>);
+
+  useEffect(() => {
+    socket.emit(<span class="t-str">"join_room"</span>, roomId);
+    socket.on(<span class="t-str">"receive_message"</span>, (msg) => {
+      setMessages(prev =>
+        [...prev, msg]);
+    });
+    <span class="t-kw">return</span> () =>
+      socket.off(<span class="t-str">"receive_message"</span>);
+  }, [roomId]);
+}</pre>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+
+  </main>
+
+  <!-- Empty state -->
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="empty-icon">⌀</div>
+    <p>No projects in this category yet.</p>
+  </div>
+
+      <br /><br />
+    <div id="footer"></div>
+
+  <script src="project-js.js"></script>
+  <script src="script.js" ></script>
+</body>
+</html>

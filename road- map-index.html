@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend Developer Roadmap 2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== STICKY HEADER ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="brand-icon">⬡</span>
+        <span class="brand-name">devpath<span class="brand-accent">.io</span></span>
+      </div>
+      <nav class="header-nav">
+        <a href="#roadmap-canvas" class="nav-link">Roadmap</a>
+        <a href="#" class="nav-link">Resources</a>
+        <a href="#" class="nav-link">Community</a>
+      </nav>
+      <div class="header-actions">
+        <div class="zoom-controls">
+          <button class="zoom-btn" id="zoomOut" title="Zoom Out">−</button>
+          <span class="zoom-level" id="zoomLevel">100%</span>
+          <button class="zoom-btn" id="zoomIn" title="Zoom In">+</button>
+          <button class="zoom-btn" id="zoomReset" title="Reset Zoom">⟳</button>
+        </div>
+        <button class="btn-primary">Get Started</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">2025 Edition</div>
+      <h1 class="hero-title">Frontend Developer<br /><em>Roadmap</em></h1>
+      <p class="hero-subtitle">A structured, visual guide to becoming a modern frontend engineer — from the basics to advanced tooling and deployment.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Topics</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">8</span><span class="stat-label">Sections</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Growth</span></div>
+      </div>
+      <a href="#roadmap-canvas" class="btn-scroll-cta">
+        Explore Roadmap
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="hero-floaters">
+      <span class="floater f1">HTML</span>
+      <span class="floater f2">CSS</span>
+      <span class="floater f3">JS</span>
+      <span class="floater f4">React</span>
+      <span class="floater f5">Git</span>
+    </div>
+  </section>
+
+  <!-- ===== LEGEND ===== -->
+  <div class="legend-bar">
+    <div class="legend-inner">
+      <span class="legend-title">Legend:</span>
+      <div class="legend-item"><span class="legend-dot dot-core"></span>Core Skills</div>
+      <div class="legend-item"><span class="legend-dot dot-recommended"></span>Recommended</div>
+      <div class="legend-item"><span class="legend-dot dot-optional"></span>Optional / Advanced</div>
+    </div>
+  </div>
+
+  <!-- ===== ROADMAP CANVAS ===== -->
+  <main class="roadmap-wrapper" id="roadmap-canvas">
+    <div class="roadmap-viewport" id="roadmapViewport">
+      <div class="roadmap-canvas" id="roadmapCanvas">
+
+        <!-- SVG for connecting lines -->
+        <svg class="connections-svg" id="connectionsSvg" aria-hidden="true"></svg>
+
+        <!-- ======================================
+             SECTION 1: Internet Basics
+        ======================================= -->
+        <div class="rm-section" id="sec-internet">
+          <div class="section-header">
+            <span class="section-number">01</span>
+            <h2 class="section-title">Internet Basics</h2>
+          </div>
+
+          <!-- Root start node -->
+          <div class="rm-node node-start" id="node-start" data-tooltip="Your journey begins here. Start with fundamentals before moving to any technology.">
+            <span class="node-icon">🚀</span>
+            <span class="node-label">Start Here</span>
+          </div>
+
+          <div class="rm-row">
+            <div class="rm-node node-core" id="node-internet" data-tooltip="Understand how the Internet works: TCP/IP, DNS, HTTP/HTTPS protocols, and client-server model.">
+              <span class="node-label">How the Internet Works</span>
+            </div>
+          </div>
+
+          <div class="rm-row rm-row-3">
+            <div class="rm-node node-core" id="node-http" data-tooltip="Learn HTTP methods (GET, POST, PUT, DELETE), status codes, headers, and request/response cycles.">
+              <span class="node-label">HTTP / HTTPS</span>
+            </div>
+            <div class="rm-node node-core" id="node-dns" data-tooltip="Domain Name System: how domain names resolve to IP addresses. Learn about DNS records and propagation.">
+              <span class="node-label">DNS &amp; Domains</span>
+            </div>
+            <div class="rm-node node-core" id="node-browser" data-tooltip="Understand how browsers render pages: parsing HTML, building DOM, CSSOM, rendering tree, and paint.">
+              <span class="node-label">How Browsers Work</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================
+             SECTION 2: HTML
+        ======================================= -->
+        <div class="rm-section" id="sec-html">
+          <div class="section-header">
+            <span class="section-number">02</span>
+            <h2 class="section-title">HTML</h2>
+          </div>
+
+          <div class="rm-row rm-row-3">
+            <div class="rm-node node-core" id="node-html-basics" data-tooltip="Master semantic HTML5: tags, attributes, forms, tables, media elements. Structure your content meaningfully.">
+              <span class="node-label">HTML Basics &amp; Semantics</span>
+            </div>
+            <div class="rm-node node-core" id="node-accessibility" data-tooltip="Web accessibility (a11y): ARIA roles, alt text, keyboard navigation, and WCAG guidelines.">
+              <span class="node-label">Accessibility (a11y)</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-seo" data-tooltip="SEO fundamentals: meta tags, structured data, Open Graph, performance impact on rankings.">
+              <span class="node-label">SEO Basics</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================
+             SECTION 3: CSS
+        ======================================= -->
+        <div class="rm-section" id="sec-css">
+          <div class="section-header">
+            <span class="section-number">03</span>
+            <h2 class="section-title">CSS</h2>
+          </div>
+
+          <div class="rm-row rm-row-2">
+            <div class="rm-node node-core" id="node-css-basics" data-tooltip="CSS selectors, box model, specificity, cascade, inheritance, units (px, em, rem, vh, vw).">
+              <span class="node-label">CSS Fundamentals</span>
+            </div>
+            <div class="rm-node node-core" id="node-layout" data-tooltip="Master Flexbox for 1D layouts and CSS Grid for 2D layouts. These are non-negotiable for modern UI.">
+              <span class="node-label">Flexbox &amp; Grid</span>
+            </div>
+          </div>
+
+          <div class="rm-row rm-row-3">
+            <div class="rm-node node-core" id="node-responsive" data-tooltip="Media queries, mobile-first design, fluid typography, and responsive images.">
+              <span class="node-label">Responsive Design</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-animations" data-tooltip="CSS transitions, keyframe animations, transforms, and performance-optimized motion design.">
+              <span class="node-label">Animations &amp; Transitions</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-tailwind" data-tooltip="Tailwind CSS: utility-first CSS framework. Rapid UI development with design tokens.">
+              <span class="node-label">Tailwind CSS</span>
+            </div>
+          </div>
+
+          <div class="rm-row rm-row-2">
+            <div class="rm-node node-optional" id="node-sass" data-tooltip="Sass/SCSS: CSS preprocessor with variables, nesting, mixins, and functions.">
+              <span class="node-label">Sass / SCSS</span>
+            </div>
+            <div class="rm-node node-optional" id="node-css-modules" data-tooltip="CSS Modules and CSS-in-JS approaches: styled-components, Emotion for component-scoped styles.">
+              <span class="node-label">CSS Modules / CSS-in-JS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================
+             SECTION 4: JavaScript
+        ======================================= -->
+        <div class="rm-section" id="sec-js">
+          <div class="section-header">
+            <span class="section-number">04</span>
+            <h2 class="section-title">JavaScript</h2>
+          </div>
+
+          <div class="rm-row rm-row-3">
+            <div class="rm-node node-core" id="node-js-basics" data-tooltip="Variables, data types, operators, functions, scope, closures, ES6+ syntax (let/const, arrow functions, destructuring, spread).">
+              <span class="node-label">JS Fundamentals</span>
+            </div>
+            <div class="rm-node node-core" id="node-dom" data-tooltip="DOM manipulation: selecting elements, creating/removing nodes, event listeners, event bubbling and delegation.">
+              <span class="node-label">DOM Manipulation</span>
+            </div>
+            <div class="rm-node node-core" id="node-async" data-tooltip="Asynchronous JS: callbacks, Promises, async/await, Event Loop, microtasks/macrotasks.">
+              <span class="node-label">Async / Promises</span>
+            </div>
+          </div>
+
+          <div class="rm-row rm-row-3">
+            <div class="rm-node node-core" id="node-fetch" data-tooltip="Fetch API, XMLHttpRequest, REST APIs, JSON handling, and third-party API integration.">
+              <span class="node-label">Fetch API &amp; REST</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-typescript" data-tooltip="TypeScript: static typing for JavaScript. Types, interfaces, generics, and strict null checks.">
+              <span class="node-label">TypeScript</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-es-modules" data-tooltip="ES Modules (import/export), module bundlers, and how JavaScript modules work in browsers.">
+              <span class="node-label">ES Modules</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================
+             SECTION 5: Version Control
+        ======================================= -->
+        <div class="rm-section" id="sec-vcs">
+          <div class="section-header">
+            <span class="section-number">05</span>
+            <h2 class="section-title">Version Control</h2>
+          </div>
+
+          <div class="rm-row rm-row-2">
+            <div class="rm-node node-core" id="node-git" data-tooltip="Git: init, add, commit, push, pull, branch, merge, rebase, stash, reset. Learn Git workflows (feature branching, GitFlow).">
+              <span class="node-label">Git Fundamentals</span>
+            </div>
+            <div class="rm-node node-core" id="node-github" data-tooltip="GitHub: repositories, pull requests, issues, GitHub Actions for CI/CD, code reviews, and collaboration.">
+              <span class="node-label">GitHub / GitLab</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================
+             SECTION 6: Package Managers & Build Tools
+        ======================================= -->
+        <div class="rm-section" id="sec-tools">
+          <div class="section-header">
+            <span class="section-number">06</span>
+            <h2 class="section-title">Package Managers &amp; Build Tools</h2>
+          </div>
+
+          <div class="rm-row rm-row-3">
+            <div class="rm-node node-core" id="node-npm" data-tooltip="npm: Node Package Manager. package.json, scripts, dependencies, devDependencies, semantic versioning.">
+              <span class="node-label">npm / yarn / pnpm</span>
+            </div>
+            <div class="rm-node node-core" id="node-vite" data-tooltip="Vite: lightning-fast build tool and dev server. Native ESM, HMR, and optimized production builds.">
+              <span class="node-label">Vite</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-webpack" data-tooltip="Webpack: powerful bundler with loaders, plugins, code splitting, and tree shaking.">
+              <span class="node-label">Webpack / Rollup</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================
+             SECTION 7: Frameworks
+        ======================================= -->
+        <div class="rm-section" id="sec-frameworks">
+          <div class="section-header">
+            <span class="section-number">07</span>
+            <h2 class="section-title">Frameworks &amp; Libraries</h2>
+          </div>
+
+          <div class="rm-row rm-row-3">
+            <div class="rm-node node-core node-featured" id="node-react" data-tooltip="React: component-based UI library. JSX, hooks (useState, useEffect, useContext), state management, and ecosystem.">
+              <span class="node-badge">Popular</span>
+              <span class="node-label">React</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-vue" data-tooltip="Vue.js: progressive framework with Options API and Composition API. Nuxt.js for SSR.">
+              <span class="node-label">Vue.js</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-angular" data-tooltip="Angular: full-featured TypeScript framework by Google. Dependency injection, RxJS, and CLI tooling.">
+              <span class="node-label">Angular</span>
+            </div>
+          </div>
+
+          <div class="rm-row rm-row-3">
+            <div class="rm-node node-recommended" id="node-nextjs" data-tooltip="Next.js: React framework for SSR, SSG, ISR, and full-stack capabilities. App Router, Server Components.">
+              <span class="node-label">Next.js</span>
+            </div>
+            <div class="rm-node node-optional" id="node-svelte" data-tooltip="Svelte / SvelteKit: compile-time framework with no virtual DOM. Minimal boilerplate.">
+              <span class="node-label">Svelte</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-state" data-tooltip="State management: Redux Toolkit, Zustand, Jotai, Tanstack Query for server state.">
+              <span class="node-label">State Management</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================
+             SECTION 8: AI Tools
+        ======================================= -->
+        <div class="rm-section" id="sec-ai">
+          <div class="section-header">
+            <span class="section-number">08</span>
+            <h2 class="section-title">AI-Assisted Coding</h2>
+          </div>
+
+          <div class="rm-row rm-row-3">
+            <div class="rm-node node-recommended" id="node-copilot" data-tooltip="GitHub Copilot: AI pair programmer. Autocomplete, code generation, and chat-driven development.">
+              <span class="node-label">GitHub Copilot</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-claude-ai" data-tooltip="Claude / ChatGPT: use AI for code review, debugging, architecture decisions, and learning new concepts.">
+              <span class="node-label">Claude / ChatGPT</span>
+            </div>
+            <div class="rm-node node-optional" id="node-cursor" data-tooltip="Cursor / Windsurf: AI-native code editors with deep codebase understanding and multi-file edits.">
+              <span class="node-label">Cursor / Windsurf</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================
+             SECTION 9: Testing
+        ======================================= -->
+        <div class="rm-section" id="sec-testing">
+          <div class="section-header">
+            <span class="section-number">09</span>
+            <h2 class="section-title">Testing</h2>
+          </div>
+
+          <div class="rm-row rm-row-3">
+            <div class="rm-node node-core" id="node-jest" data-tooltip="Jest: JavaScript testing framework. Unit tests, mocking, and snapshot testing.">
+              <span class="node-label">Jest / Vitest</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-rtl" data-tooltip="React Testing Library: test components from a user's perspective. Accessible queries.">
+              <span class="node-label">Testing Library</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-cypress" data-tooltip="Cypress / Playwright: end-to-end testing in real browsers. Visual testing and cross-browser automation.">
+              <span class="node-label">Cypress / Playwright</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================
+             SECTION 10: Web Security
+        ======================================= -->
+        <div class="rm-section" id="sec-security">
+          <div class="section-header">
+            <span class="section-number">10</span>
+            <h2 class="section-title">Web Security</h2>
+          </div>
+
+          <div class="rm-row rm-row-3">
+            <div class="rm-node node-core" id="node-https" data-tooltip="HTTPS/TLS: encryption in transit. SSL certificates, Let's Encrypt, HSTS, and secure cookies.">
+              <span class="node-label">HTTPS / TLS</span>
+            </div>
+            <div class="rm-node node-core" id="node-cors" data-tooltip="CORS: Cross-Origin Resource Sharing. Preflight requests, allowed origins, headers, and credentials.">
+              <span class="node-label">CORS</span>
+            </div>
+            <div class="rm-node node-core" id="node-csp" data-tooltip="Content Security Policy, XSS prevention, CSRF tokens, SQL injection, and OWASP Top 10.">
+              <span class="node-label">CSP / XSS / CSRF</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================
+             SECTION 11: Performance
+        ======================================= -->
+        <div class="rm-section" id="sec-perf">
+          <div class="section-header">
+            <span class="section-number">11</span>
+            <h2 class="section-title">Performance</h2>
+          </div>
+
+          <div class="rm-row rm-row-2">
+            <div class="rm-node node-recommended" id="node-web-vitals" data-tooltip="Core Web Vitals: LCP, CLS, INP. Lighthouse, PageSpeed Insights, and performance budgets.">
+              <span class="node-label">Core Web Vitals</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-optimization" data-tooltip="Image optimization, lazy loading, code splitting, tree shaking, caching strategies, and CDN usage.">
+              <span class="node-label">Optimization Techniques</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================
+             SECTION 12: Deployment
+        ======================================= -->
+        <div class="rm-section" id="sec-deploy">
+          <div class="section-header">
+            <span class="section-number">12</span>
+            <h2 class="section-title">Deployment</h2>
+          </div>
+
+          <div class="rm-row rm-row-3">
+            <div class="rm-node node-core" id="node-vercel" data-tooltip="Vercel: zero-config deployments for frontend projects. Preview deployments, edge functions, and analytics.">
+              <span class="node-label">Vercel</span>
+            </div>
+            <div class="rm-node node-core" id="node-netlify" data-tooltip="Netlify: JAMstack hosting with forms, functions, identity, and CDN. Easy drag-and-drop deploys.">
+              <span class="node-label">Netlify</span>
+            </div>
+            <div class="rm-node node-recommended" id="node-docker" data-tooltip="Docker: containerize your apps for consistent environments. Docker Compose for multi-service setups.">
+              <span class="node-label">Docker</span>
+            </div>
+          </div>
+
+          <div class="rm-row rm-row-2">
+            <div class="rm-node node-recommended" id="node-cicd" data-tooltip="CI/CD pipelines: GitHub Actions, automated testing, build processes, and deployment workflows.">
+              <span class="node-label">CI / CD Pipelines</span>
+            </div>
+            <div class="rm-node node-optional" id="node-cloud" data-tooltip="Cloud providers: AWS (S3, CloudFront, Lambda), GCP, Azure. Managed hosting at scale.">
+              <span class="node-label">AWS / GCP / Azure</span>
+            </div>
+          </div>
+
+          <!-- End node -->
+          <div class="rm-node node-end" id="node-end">
+            <span class="node-icon">🏆</span>
+            <span class="node-label">Frontend Engineer</span>
+          </div>
+        </div>
+
+      </div><!-- /roadmap-canvas -->
+    </div><!-- /roadmap-viewport -->
+  </main>
+
+  <!-- ===== TOOLTIP ===== -->
+  <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true">
+    <div class="tooltip-content" id="tooltipContent"></div>
+    <div class="tooltip-arrow"></div>
+  </div>
+
+  <!-- ===== PROGRESS TRACKER ===== -->
+  <div class="progress-panel" id="progressPanel">
+    <div class="progress-header">
+      <span class="progress-title">Your Progress</span>
+      <button class="progress-reset" id="progressReset" title="Reset progress">↺</button>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-count" id="progressCount">0 / 0 completed</div>
+  </div>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop" title="Back to top" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

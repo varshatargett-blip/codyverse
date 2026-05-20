@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>codyVerse — Learn to Code</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"/>
+
+  </head>
+  <body>
+    <!--  header  -->
+    <div id="header"></div>
+<br><br><br>
+    <!-- ───────────────── HERO ───────────────── -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Free. Open. Unlimited.</p>
+        <h1 class="hero-title">
+          Welcome to <span class="accent">TpointTech</span>
+        </h1>
+        <p class="hero-subtitle">
+          Get access to 500+ tutorials from top instructors around the world in
+          one place.
+        </p>
+
+        <form class="search-bar" onsubmit="return false;">
+          <input
+            type="text"
+            placeholder="Search tutorials, languages, topics…"
+          />
+          <button type="submit">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="hero-visual">
+        <div class="code-badge">
+          <span>&lt;/&gt;</span>
+        </div>
+        <div class="floating-tag tag-1">Python</div>
+        <div class="floating-tag tag-2">React</div>
+        <div class="floating-tag tag-3">SQL</div>
+        <div class="blob"></div>
+      </div>
+    </section>
+
+    <section class="courses-section">
+      <div class="left-content">
+        <h1>Courses</h1>
+        <p>Explore our most popular programming languages & frameworks</p>
+      </div>
+
+      <div class="courses-container">
+        <button class="nav-btn left" onclick="slideLeft()">❮</button>
+
+        <div class="courses-wrapper" id="slider">
+          <!-- CARD -->
+          <a href="html.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png" />
+              <h3>HTML</h3>
+              <p>Structure of web pages</p>
+            </div>
+          </a>
+        
+          <a href="css.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"/>
+              <h3>CSS</h3>
+              <p>Design & styling websites</p>
+            </div>
+          </a>
+        
+          <a href="javascript.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"/>
+              <h3>JavaScript</h3>
+              <p>Add interactivity</p>
+            </div>
+          </a>
+        
+          <a href="sql.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"/>
+              <h3>SQL</h3>
+              <p>Manage databases</p>
+            </div>
+          </a>
+        
+          <a href="python.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"/>
+              <h3>Python</h3>
+              <p>AI & automation</p>
+            </div>
+          </a>
+        
+          <a href="java.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"/>
+              <h3>Java</h3>
+              <p>OOP & backend</p>
+            </div>
+          </a>
+        
+          <a href="php.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"/>
+              <h3>PHP</h3>
+              <p>Server-side scripting</p>
+            </div>
+          </a>
+        
+          <a href="c.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg"/>
+              <h3>C</h3>
+              <p>Programming basics</p>
+            </div>
+          </a>
+        
+          <a href="cpp.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"/>
+              <h3>C++</h3>
+              <p>High performance apps</p>
+            </div>
+          </a>
+        
+          <a href="bootstrap.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"/>
+              <h3>Bootstrap</h3>
+              <p>Responsive UI</p>
+            </div>
+          </a>
+        
+          <a href="react.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"/>
+              <h3>React</h3>
+              <p>Frontend library</p>
+            </div>
+          </a>
+        
+          <a href="mysql.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"/>
+              <h3>MySQL</h3>
+              <p>Relational database system</p>
+            </div>
+          </a>
+        
+          <a href="jquery.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg"/>
+              <h3>jQuery</h3>
+              <p>Simplify JavaScript tasks</p>
+            </div>
+          </a>
+        
+          <a href="nodejs.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"/>
+              <h3>NodeJS</h3>
+              <p>Backend JavaScript runtime</p>
+            </div>
+          </a>
+        
+          <a href="django.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg"/>
+              <h3>Django</h3>
+              <p>Python web framework</p>
+            </div>
+          </a>
+        
+          <a href="dsa.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png"/>
+              <h3>DSA</h3>
+              <p>Data structures & algorithms</p>
+            </div>
+          </a>
+        
+          <a href="dsa-cpp.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"/>
+              <h3>DSA with C++</h3>
+              <p>DSA using C++</p>
+            </div>
+          </a>
+        
+          <a href="dsa-java.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"/>
+              <h3>DSA with Java</h3>
+              <p>DSA using Java</p>
+            </div>
+          </a>
+        
+          <a href="mongodb.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"/>
+              <h3>MongoDB</h3>
+              <p>NoSQL database</p>
+            </div>
+          </a>
+        
+          <a href="nextjs.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"/>
+              <h3>NextJS</h3>
+              <p>React fullstack framework</p>
+            </div>
+          </a>
+        
+          <a href="angular.html" class="course-link">
+            <div class="course-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg"/>
+              <h3>Angular</h3>
+              <p>Frontend web framework</p>
+            </div>
+          </a>
+        
+        
+        <button class="nav-btn right" onclick="slideRight()">❯</button>
+      </div>
+    </section>
+    <br /><br />
+    <!-- ───────────────── BANNER ───────────────── -->
+   <div class="banner">
+
+  <video autoplay muted loop playsinline>
+    <source src="image/codey verse banner.mp4" type="video/mp4">
+  </video>
+
+
+</div>
+
+    <br /><br />
+    <div id="footer"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
